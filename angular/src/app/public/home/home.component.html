@@ -5,8 +5,9 @@
 
   <div class="locations-grid">
     <a *ngFor="let location of locations" 
-       [routerLink]="['/logement', location.id]" 
+       [routerLink]="['/fiche-logement', location.id]" 
        class="location-card">
+      <img [src]="location.cover" [alt]="location.title" class="card-image">
       <div class="card-content">
         <h2>{{ location.title }}</h2>
       </div>

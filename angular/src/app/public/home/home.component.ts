@@ -1,18 +1,30 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { ficheLogement } from '../../_services/fiche-logement';
 
 @Component({
   selector: 'app-home',
   standalone: false,
   templateUrl: './home.component.html',
-  styleUrl: './home.component.css'
+  styleUrls: ['./home.component.css']
 })
-export class HomeComponent {
-  locations = [
-    { id: '1', title: 'Titre de la location' },
-    { id: '2', title: 'Titre de la location' },
-    { id: '3', title: 'Titre de la location' },
-    { id: '4', title: 'Titre de la location' },
-    { id: '5', title: 'Titre de la location' },
-    { id: '6', title: 'Titre de la location' }
-  ];
+export class HomeComponent implements OnInit {
+  locations: any[] = [];
+
+  constructor(
+    private ficheLogementService: ficheLogement,
+    private router: Router
+  ) {}
+
+  ngOnInit() {
+    this.ficheLogementService.getAllLogements().subscribe(
+      (data) => {
+        this.locations = data;
+      },
+      (error) => {
+        console.error('Erreur lors du chargement des logements:', error);
+        this.router.navigate(['/**']); 
+      }
+    );
+  }
 }

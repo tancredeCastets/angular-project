@@ -1,1 +1,56 @@
-<p>fiche-logement works!</p>
+<div class="fiche-container" *ngIf="logement">
+  <!-- Carousel d'images -->
+  <div class="carousel">
+    <img [src]="logement.cover" [alt]="logement.title">
+  </div>
+
+  <div class="content-wrapper">
+    <!-- Informations principales -->
+    <div class="main-info">
+      <div class="title-location">
+        <h1>{{ logement.title }}</h1>
+        <p class="location">{{ logement.location }}</p>
+        <div class="tags">
+          <span class="tag" *ngFor="let tag of logement.tags">{{ tag }}</span>
+        </div>
+      </div>
+
+      <div class="host-rating">
+        <div class="host-info">
+          <span class="host-name">{{ logement.host.name }}</span>
+          <img [src]="logement.host.picture" [alt]="logement.host.name" class="host-picture">
+        </div>
+        <div class="rating">
+          <span *ngFor="let star of [1,2,3,4,5]">
+            <i class="fas fa-star" [ngClass]="{'filled': star <= logement.rating}"></i>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sections dépliables -->
+    <div class="dropdowns">
+      <div class="dropdown">
+        <button class="dropdown-header">
+          Description
+          <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="dropdown-content">
+          {{ logement.description }}
+        </div>
+      </div>
+
+      <div class="dropdown">
+        <button class="dropdown-header">
+          Équipements
+          <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="dropdown-content">
+          <ul>
+            <li *ngFor="let equipment of logement.equipments">{{ equipment }}</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

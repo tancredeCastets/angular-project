@@ -1,0 +1,154 @@
+.fiche-container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.carousel {
+  width: 100%;
+  height: 415px;
+  border-radius: 25px;
+  overflow: hidden;
+  margin-bottom: 30px;
+}
+
+.carousel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.content-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.main-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.title-location h1 {
+  color: #FF6060;
+  font-size: 36px;
+  margin: 0 0 10px 0;
+}
+
+.location {
+  color: #FF6060;
+  font-size: 18px;
+  margin: 0 0 20px 0;
+}
+
+.tags {
+  display: flex;
+  gap: 10px;
+}
+
+.tag {
+  background: #FF6060;
+  color: white;
+  padding: 5px 20px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.host-rating {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 20px;
+}
+
+.host-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.host-name {
+  color: #FF6060;
+  font-size: 18px;
+  text-align: right;
+}
+
+.host-picture {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.rating {
+  display: flex;
+  gap: 5px;
+}
+
+.fa-star {
+  color: #E3E3E3;
+  font-size: 24px;
+}
+
+.fa-star.filled {
+  color: #FF6060;
+}
+
+.dropdowns {
+  display: flex;
+  gap: 76px;
+  margin-top: 24px;
+}
+
+.dropdown {
+  flex: 1;
+}
+
+.dropdown-header {
+  width: 100%;
+  background: #FF6060;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+.dropdown-content {
+  background: #F6F6F6;
+  padding: 20px;
+  border-radius: 10px;
+  margin-top: 2px;
+}
+
+.dropdown-content ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .main-info {
+    flex-direction: column;
+  }
+
+  .host-rating {
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 16px;
+  }
+
+  .dropdowns {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .carousel {
+    height: 255px;
+  }
+}

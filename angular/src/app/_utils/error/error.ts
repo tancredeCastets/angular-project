@@ -1,11 +1,16 @@
 import { Component } from '@angular/core';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-error',
-  imports: [],
+  standalone: false,
   templateUrl: './error.html',
-  styleUrl: './error.css'
+  styleUrls: ['./error.css']
 })
-export class Error {
+export class ErrorComponent {
+  constructor(private router: Router) {}
 
+  retourAccueil() {
+    this.router.navigate(['/home']);
+  }
 }

@@ -4,7 +4,7 @@ import { RouterOutlet } from '@angular/router';
 @Component({
   selector: 'app-root',
   imports: [RouterOutlet],
-  template: "<div style='border: solid 1px red'><br><router-outlet></router-outlet></div>",
+  template: "<router-outlet></router-outlet>",
 })
 export class AppComponent {
   protected readonly title = signal('angular');

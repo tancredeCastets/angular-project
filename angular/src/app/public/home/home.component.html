@@ -1,0 +1,15 @@
+<div class="home-container">
+  <div class="banner">
+    <h1>Chez vous, partout et ailleurs</h1>
+  </div>
+
+  <div class="locations-grid">
+    <a *ngFor="let location of locations" 
+       [routerLink]="['/logement', location.id]" 
+       class="location-card">
+      <div class="card-content">
+        <h2>{{ location.title }}</h2>
+      </div>
+    </a>
+  </div>
+</div>
